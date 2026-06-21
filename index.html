@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAMC Formación Continua | Cochabamba</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --azul-oscuro: #0A1628;
+    --azul-medio: #102644;
+    --azul-acento: #1A4A8A;
+    --dorado: #C8991A;
+    --dorado-claro: #E8B830;
+    --blanco: #FFFFFF;
+    --gris-claro: #F4F6FA;
+    --gris-texto: #6B7B8F;
+    --texto-oscuro: #1A2332;
+    --verde-exito: #1E8B5A;
+    --rojo-error: #C0392B;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--azul-oscuro);
+    color: var(--blanco);
+    overflow-x: hidden;
+  }
+
+  /* ─── PANTALLAS ─── */
+  .screen { display: none; min-height: 100vh; }
+  .screen.active { display: block; }
+
+  /* ═══════════════════════════════════════
+     PANTALLA 1 — LANDING HERO
+  ═══════════════════════════════════════ */
+  #screen-landing {
+    background: var(--azul-oscuro);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(26,74,138,0.35) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(200,153,26,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-grid-lines {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* NAV */
+  nav {
+    position: relative; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 4rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 14px;
+  }
+
+  .logo-escudo {
+    width: 46px; height: 46px;
+    background: linear-gradient(135deg, var(--dorado), var(--dorado-claro));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 800;
+    color: var(--azul-oscuro);
+  }
+
+  .logo-texto { line-height: 1.2; }
+  .logo-texto .linea1 { font-size: 11px; font-weight: 400; color: rgba(255,255,255,0.55); letter-spacing: 0.12em; text-transform: uppercase; }
+  .logo-texto .linea2 { font-size: 15px; font-weight: 700; color: var(--blanco); letter-spacing: 0.02em; }
+
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    color: rgba(255,255,255,0.65); text-decoration: none;
+    font-size: 14px; font-weight: 400; letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--blanco); }
+
+  .btn-nav {
+    background: var(--dorado); color: var(--azul-oscuro);
+    border: none; padding: 10px 22px; border-radius: 8px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    letter-spacing: 0.03em; transition: background 0.2s, transform 0.15s;
+  }
+  .btn-nav:hover { background: var(--dorado-claro); transform: translateY(-1px); }
+
+  /* HERO CONTENT */
+  .hero-content {
+    position: relative; z-index: 5;
+    max-width: 1200px; margin: 0 auto;
+    padding: 5rem 4rem 4rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(200,153,26,0.15); border: 1px solid rgba(200,153,26,0.4);
+    color: var(--dorado-claro); padding: 6px 14px; border-radius: 20px;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+  .hero-badge::before { content: '●'; font-size: 8px; }
+
+  .hero-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 800; line-height: 1.12;
+    color: var(--blanco); margin-bottom: 1.5rem;
+  }
+
+  .hero-titulo .acento { color: var(--dorado-claro); }
+
+  .hero-descripcion {
+    font-size: 16px; line-height: 1.7;
+    color: rgba(255,255,255,0.65); margin-bottom: 2.5rem;
+    max-width: 460px;
+  }
+
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primario {
+    background: var(--dorado); color: var(--azul-oscuro);
+    border: none; padding: 14px 32px; border-radius: 10px;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    letter-spacing: 0.02em; transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(200,153,26,0.35);
+  }
+  .btn-primario:hover { background: var(--dorado-claro); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(200,153,26,0.45); }
+
+  .btn-secundario {
+    background: transparent; color: var(--blanco);
+    border: 1.5px solid rgba(255,255,255,0.3); padding: 14px 32px; border-radius: 10px;
+    font-size: 15px; font-weight: 500; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-secundario:hover { border-color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.06); }
+
+  /* STATS HERO */
+  .hero-stats { display: flex; gap: 2rem; margin-top: 3rem; }
+  .stat-item { text-align: center; }
+  .stat-num { font-size: 28px; font-weight: 700; color: var(--dorado-claro); line-height: 1; }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px; letter-spacing: 0.05em; }
+
+  /* TARJETA HERO DERECHA */
+  .hero-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px; padding: 2rem;
+    backdrop-filter: blur(20px);
+  }
+
+  .hero-card-titulo {
+    font-size: 13px; font-weight: 600; color: var(--dorado-claro);
+    letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.2rem;
+  }
+
+  .curso-preview-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.07);
+    cursor: pointer; transition: opacity 0.2s;
+  }
+  .curso-preview-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .curso-preview-item:hover { opacity: 0.85; }
+
+  .curso-icon {
+    width: 42px; height: 42px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+
+  .ci-1 { background: rgba(26,74,138,0.5); }
+  .ci-2 { background: rgba(200,153,26,0.2); }
+  .ci-3 { background: rgba(30,139,90,0.3); }
+  .ci-4 { background: rgba(120,60,160,0.3); }
+
+  .curso-info .titulo { font-size: 14px; font-weight: 500; color: var(--blanco); }
+  .curso-info .meta { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 2px; }
+
+  .curso-badge-nuevo {
+    margin-left: auto; flex-shrink: 0;
+    background: rgba(200,153,26,0.2); color: var(--dorado-claro);
+    font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 4px;
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+
+  /* ─── CATEGORÍAS ─── */
+  .categorias-section {
+    position: relative; z-index: 5;
+    max-width: 1200px; margin: 0 auto;
+    padding: 3rem 4rem 5rem;
+  }
+
+  .section-eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--dorado);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--blanco);
+    margin-bottom: 2rem;
+  }
+
+  .categorias-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+  }
+
+  .categoria-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px; padding: 1.5rem;
+    cursor: pointer; transition: all 0.25s;
+    text-align: center;
+  }
+  .categoria-card:hover {
+    background: rgba(255,255,255,0.09);
+    border-color: rgba(200,153,26,0.5);
+    transform: translateY(-4px);
+  }
+
+  .cat-emoji { font-size: 28px; margin-bottom: 0.7rem; }
+  .cat-nombre { font-size: 14px; font-weight: 600; color: var(--blanco); margin-bottom: 4px; }
+  .cat-count { font-size: 12px; color: rgba(255,255,255,0.45); }
+
+  /* ═══════════════════════════════════════
+     PANTALLA 2 — CATÁLOGO
+  ═══════════════════════════════════════ */
+  #screen-catalogo {
+    background: var(--gris-claro);
+    min-height: 100vh;
+  }
+
+  .catalogo-header {
+    background: var(--azul-oscuro);
+    padding: 1.5rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .catalogo-titulo-bloque { }
+  .catalogo-titulo-bloque .eyebrow { font-size: 11px; color: var(--dorado); letter-spacing: 0.1em; text-transform: uppercase; }
+  .catalogo-titulo-bloque h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--blanco); }
+
+  .search-bar {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px; padding: 10px 16px;
+    min-width: 260px;
+  }
+  .search-bar span { font-size: 16px; opacity: 0.5; }
+  .search-bar input {
+    background: none; border: none; outline: none;
+    color: var(--blanco); font-size: 14px; font-family: 'Inter', sans-serif;
+    width: 100%;
+  }
+  .search-bar input::placeholder { color: rgba(255,255,255,0.4); }
+
+  .catalogo-body {
+    max-width: 1200px; margin: 0 auto;
+    padding: 2rem 4rem;
+    display: grid; grid-template-columns: 240px 1fr; gap: 2rem;
+  }
+
+  /* SIDEBAR FILTROS */
+  .filtros-sidebar {
+    background: var(--blanco);
+    border-radius: 14px; padding: 1.5rem;
+    height: fit-content;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  }
+
+  .filtros-titulo { font-size: 13px; font-weight: 700; color: var(--texto-oscuro); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.2rem; }
+  .filtro-grupo { margin-bottom: 1.5rem; }
+  .filtro-grupo-label { font-size: 12px; font-weight: 600; color: var(--gris-texto); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.7rem; }
+  .filtro-opcion {
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 0; cursor: pointer; font-size: 14px; color: var(--texto-oscuro);
+    border-radius: 6px; transition: color 0.15s;
+  }
+  .filtro-opcion:hover { color: var(--azul-acento); }
+  .filtro-opcion input[type="checkbox"] { accent-color: var(--azul-acento); width: 15px; height: 15px; }
+
+  /* CURSOS GRID */
+  .cursos-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem;
+  }
+
+  .curso-card {
+    background: var(--blanco);
+    border-radius: 16px; overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    cursor: pointer; transition: all 0.25s;
+    border: 1.5px solid transparent;
+  }
+  .curso-card:hover {
+    box-shadow: 0 8px 28px rgba(0,0,0,0.13);
+    transform: translateY(-3px);
+    border-color: var(--dorado);
+  }
+
+  .curso-card-banner {
+    height: 120px; display: flex; align-items: center; justify-content: center;
+    font-size: 36px; position: relative;
+  }
+
+  .banner-1 { background: linear-gradient(135deg, #0A2456, #1A4A8A); }
+  .banner-2 { background: linear-gradient(135deg, #1A3300, #3B6D11); }
+  .banner-3 { background: linear-gradient(135deg, #2C1654, #6A3FA5); }
+  .banner-4 { background: linear-gradient(135deg, #4A1500, #993C1D); }
+  .banner-5 { background: linear-gradient(135deg, #003344, #0F6E56); }
+  .banner-6 { background: linear-gradient(135deg, #2A1A00, #854F0B); }
+
+  .curso-nivel-badge {
+    position: absolute; top: 10px; right: 10px;
+    font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 5px;
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .nivel-basico { background: rgba(30,139,90,0.25); color: #6EE7B7; }
+  .nivel-intermedio { background: rgba(200,153,26,0.25); color: #FCD34D; }
+  .nivel-avanzado { background: rgba(220,60,60,0.25); color: #FCA5A5; }
+
+  .curso-card-body { padding: 1.25rem; }
+  .curso-cat-tag {
+    font-size: 11px; font-weight: 600; color: var(--azul-acento);
+    letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px;
+  }
+  .curso-card-nombre { font-size: 15px; font-weight: 700; color: var(--texto-oscuro); line-height: 1.3; margin-bottom: 8px; }
+  .curso-card-desc { font-size: 13px; color: var(--gris-texto); line-height: 1.5; margin-bottom: 12px; }
+
+  .curso-meta-row {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    font-size: 12px; color: var(--gris-texto); margin-bottom: 14px;
+  }
+  .meta-item { display: flex; align-items: center; gap: 4px; }
+
+  .btn-inscribirse {
+    width: 100%; background: var(--azul-oscuro); color: var(--blanco);
+    border: none; padding: 11px; border-radius: 8px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.2s; letter-spacing: 0.03em;
+  }
+  .btn-inscribirse:hover { background: var(--azul-acento); }
+
+  /* ═══════════════════════════════════════
+     PANTALLA 3 — INSCRIPCIÓN
+  ═══════════════════════════════════════ */
+  #screen-inscripcion {
+    background: var(--gris-claro); min-height: 100vh;
+  }
+
+  .inscripcion-header {
+    background: var(--azul-oscuro); padding: 1.5rem 4rem;
+    display: flex; align-items: center; gap: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .btn-back {
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+    color: var(--blanco); padding: 8px 16px; border-radius: 8px;
+    font-size: 13px; cursor: pointer; font-family: 'Inter', sans-serif;
+    transition: background 0.2s;
+  }
+  .btn-back:hover { background: rgba(255,255,255,0.18); }
+
+  .inscripcion-body {
+    max-width: 1000px; margin: 0 auto; padding: 2.5rem 4rem;
+    display: grid; grid-template-columns: 1fr 380px; gap: 2rem;
+  }
+
+  .form-card {
+    background: var(--blanco); border-radius: 16px; padding: 2rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  }
+
+  .form-titulo { font-size: 1.3rem; font-weight: 700; color: var(--texto-oscuro); margin-bottom: 0.3rem; }
+  .form-subtitulo { font-size: 14px; color: var(--gris-texto); margin-bottom: 1.8rem; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1rem; }
+  .form-group:last-child { margin-bottom: 0; }
+
+  label { font-size: 13px; font-weight: 600; color: var(--texto-oscuro); }
+
+  input[type="text"], input[type="email"], input[type="tel"], select {
+    padding: 11px 14px; border: 1.5px solid #E2E8F0;
+    border-radius: 9px; font-size: 14px; font-family: 'Inter', sans-serif;
+    color: var(--texto-oscuro); outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: var(--blanco);
+  }
+  input:focus, select:focus {
+    border-color: var(--azul-acento);
+    box-shadow: 0 0 0 3px rgba(26,74,138,0.12);
+  }
+  select { cursor: pointer; }
+
+  .form-divider { border: none; border-top: 1px solid #F0F4F8; margin: 1.5rem 0; }
+
+  .btn-submit {
+    width: 100%; background: var(--dorado); color: var(--azul-oscuro);
+    border: none; padding: 14px; border-radius: 10px;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    font-family: 'Inter', sans-serif; letter-spacing: 0.03em;
+    transition: all 0.2s; box-shadow: 0 4px 16px rgba(200,153,26,0.3);
+    margin-top: 0.5rem;
+  }
+  .btn-submit:hover { background: var(--dorado-claro); transform: translateY(-1px); }
+
+  /* RESUMEN CURSO */
+  .resumen-card {
+    background: var(--azul-oscuro); border-radius: 16px; padding: 1.8rem;
+    color: var(--blanco); height: fit-content;
+    position: sticky; top: 2rem;
+  }
+
+  .resumen-banner {
+    height: 90px; border-radius: 10px; display: flex;
+    align-items: center; justify-content: center; font-size: 32px;
+    margin-bottom: 1.2rem;
+  }
+
+  .resumen-titulo { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .resumen-desc { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.5; margin-bottom: 1.2rem; }
+
+  .resumen-fila {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-size: 13px;
+  }
+  .resumen-fila:last-child { border-bottom: none; }
+  .resumen-fila .key { color: rgba(255,255,255,0.5); }
+  .resumen-fila .val { color: var(--blanco); font-weight: 500; }
+
+  .resumen-gratis {
+    margin-top: 1.2rem; background: rgba(200,153,26,0.15);
+    border: 1px solid rgba(200,153,26,0.35); border-radius: 10px;
+    padding: 12px; text-align: center;
+    color: var(--dorado-claro); font-size: 14px; font-weight: 600;
+  }
+
+  /* ═══════════════════════════════════════
+     PANTALLA 4 — MI AULA VIRTUAL
+  ═══════════════════════════════════════ */
+  #screen-aula {
+    background: #0E1927; min-height: 100vh;
+  }
+
+  .aula-nav {
+    background: var(--azul-oscuro); padding: 1rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .aula-logo { display: flex; align-items: center; gap: 10px; }
+  .aula-logo .dot { width: 8px; height: 8px; background: var(--dorado); border-radius: 50%; }
+  .aula-logo span { font-size: 14px; font-weight: 600; color: var(--blanco); }
+
+  .aula-user {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .user-avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--azul-acento), var(--dorado));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: var(--blanco);
+  }
+  .user-nombre { font-size: 13px; color: rgba(255,255,255,0.8); }
+
+  .aula-contenido {
+    display: grid; grid-template-columns: 280px 1fr; min-height: calc(100vh - 60px);
+  }
+
+  /* SIDEBAR AULA */
+  .aula-sidebar {
+    background: rgba(0,0,0,0.25);
+    border-right: 1px solid rgba(255,255,255,0.07);
+    padding: 1.5rem 0;
+  }
+
+  .sidebar-curso-info { padding: 0 1.5rem 1.2rem; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 1rem; }
+  .sidebar-cat { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dorado); font-weight: 600; margin-bottom: 4px; }
+  .sidebar-nombre { font-size: 14px; font-weight: 600; color: var(--blanco); line-height: 1.3; }
+
+  .progreso-barra-wrap { margin-top: 10px; }
+  .progreso-label { display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 6px; }
+  .progreso-barra-bg { height: 5px; background: rgba(255,255,255,0.1); border-radius: 3px; }
+  .progreso-barra-fill { height: 100%; background: var(--dorado); border-radius: 3px; transition: width 0.5s ease; }
+
+  .modulo-titulo {
+    padding: 8px 1.5rem; font-size: 10px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.35); margin-top: 0.5rem;
+  }
+
+  .leccion-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 1.5rem; cursor: pointer;
+    transition: background 0.15s; font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    border-left: 3px solid transparent;
+  }
+  .leccion-item:hover { background: rgba(255,255,255,0.05); color: var(--blanco); }
+  .leccion-item.activa {
+    background: rgba(200,153,26,0.1);
+    border-left-color: var(--dorado);
+    color: var(--blanco);
+  }
+  .leccion-item.completada { color: rgba(255,255,255,0.45); }
+
+  .leccion-icono { font-size: 14px; flex-shrink: 0; }
+  .leccion-nombre { flex: 1; line-height: 1.3; }
+  .leccion-dur { font-size: 11px; color: rgba(255,255,255,0.35); }
+
+  /* ÁREA PRINCIPAL */
+  .aula-main { padding: 2rem; overflow-y: auto; }
+
+  .video-player {
+    background: #000; border-radius: 14px;
+    aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem; position: relative; overflow: hidden;
+    max-height: 380px;
+  }
+
+  .video-placeholder {
+    text-align: center; color: rgba(255,255,255,0.4);
+  }
+  .video-play-btn {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: rgba(200,153,26,0.85); display: flex; align-items: center; justify-content: center;
+    font-size: 24px; cursor: pointer; margin: 0 auto 1rem;
+    transition: transform 0.2s, background 0.2s;
+    border: none;
+  }
+  .video-play-btn:hover { transform: scale(1.08); background: var(--dorado); }
+  .video-placeholder p { font-size: 14px; }
+
+  .video-gradient {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 70px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+  }
+  .video-controls {
+    position: absolute; bottom: 12px; left: 16px; right: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .v-btn { background: none; border: none; color: var(--blanco); font-size: 16px; cursor: pointer; padding: 4px; }
+  .v-progress { flex: 1; height: 4px; background: rgba(255,255,255,0.2); border-radius: 2px; cursor: pointer; position: relative; }
+  .v-progress-fill { height: 100%; background: var(--dorado); border-radius: 2px; width: 35%; }
+  .v-time { font-size: 12px; color: rgba(255,255,255,0.7); }
+
+  .leccion-header { margin-bottom: 1.5rem; }
+  .leccion-header h2 { font-size: 1.3rem; font-weight: 700; color: var(--blanco); margin-bottom: 6px; }
+  .leccion-header .meta { font-size: 13px; color: rgba(255,255,255,0.45); }
+
+  .leccion-tabs { display: flex; gap: 0; margin-bottom: 1.5rem; background: rgba(255,255,255,0.06); border-radius: 10px; padding: 4px; }
+  .tab-btn {
+    flex: 1; padding: 8px; border: none; background: none; color: rgba(255,255,255,0.5);
+    font-size: 13px; font-weight: 500; cursor: pointer; border-radius: 8px;
+    font-family: 'Inter', sans-serif; transition: all 0.2s;
+  }
+  .tab-btn.activo { background: var(--dorado); color: var(--azul-oscuro); font-weight: 600; }
+
+  .contenido-tab { display: none; }
+  .contenido-tab.visible { display: block; }
+
+  .descripcion-leccion {
+    font-size: 14px; line-height: 1.75; color: rgba(255,255,255,0.75);
+  }
+  .descripcion-leccion strong { color: var(--blanco); }
+
+  .recursos-lista { display: flex; flex-direction: column; gap: 10px; }
+  .recurso-item {
+    display: flex; align-items: center; gap: 12px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px; padding: 12px 14px; cursor: pointer;
+    transition: border-color 0.2s; text-decoration: none;
+  }
+  .recurso-item:hover { border-color: rgba(200,153,26,0.5); }
+  .recurso-icono { font-size: 18px; }
+  .recurso-nombre { font-size: 14px; color: var(--blanco); font-weight: 500; }
+  .recurso-tipo { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+  .btn-completar {
+    background: var(--verde-exito); color: var(--blanco);
+    border: none; padding: 13px 28px; border-radius: 10px;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    font-family: 'Inter', sans-serif; transition: all 0.2s;
+    margin-top: 1.5rem;
+  }
+  .btn-completar:hover { background: #1a7a4e; transform: translateY(-1px); }
+
+  /* ═══════════════════════════════════════
+     PANTALLA 5 — ÉXITO / CONFIRMACIÓN
+  ═══════════════════════════════════════ */
+  #screen-exito {
+    background: var(--azul-oscuro);
+    min-height: 100vh; display: none;
+    align-items: center; justify-content: center;
+  }
+  #screen-exito.active { display: flex; }
+
+  .exito-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 24px; padding: 3rem;
+    max-width: 480px; text-align: center; backdrop-filter: blur(20px);
+  }
+
+  .exito-icono { font-size: 56px; margin-bottom: 1.2rem; }
+  .exito-titulo { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--blanco); margin-bottom: 0.8rem; }
+  .exito-desc { font-size: 15px; color: rgba(255,255,255,0.65); line-height: 1.6; margin-bottom: 2rem; }
+  .exito-nombre-curso {
+    background: rgba(200,153,26,0.15); border: 1px solid rgba(200,153,26,0.35);
+    border-radius: 10px; padding: 14px; color: var(--dorado-claro);
+    font-size: 15px; font-weight: 600; margin-bottom: 1.8rem;
+  }
+  .btn-ir-aula {
+    background: var(--dorado); color: var(--azul-oscuro);
+    border: none; padding: 15px 36px; border-radius: 10px;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    font-family: 'Inter', sans-serif; transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(200,153,26,0.35);
+  }
+  .btn-ir-aula:hover { background: var(--dorado-claro); transform: translateY(-2px); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    nav .nav-links { display: none; }
+    .hero-content { grid-template-columns: 1fr; padding: 3rem 1.5rem; }
+    .hero-card { display: none; }
+    .categorias-section { padding: 2rem 1.5rem 3rem; }
+    .categorias-grid { grid-template-columns: repeat(2, 1fr); }
+    .catalogo-header { padding: 1rem 1.5rem; flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .catalogo-body { padding: 1.5rem; grid-template-columns: 1fr; }
+    .filtros-sidebar { display: none; }
+    .cursos-grid { grid-template-columns: 1fr; }
+    .inscripcion-body { padding: 1.5rem; grid-template-columns: 1fr; }
+    .resumen-card { position: static; }
+    .form-row { grid-template-columns: 1fr; }
+    .aula-contenido { grid-template-columns: 1fr; }
+    .aula-sidebar { display: none; }
+    .aula-main { padding: 1.2rem; }
+  }
+
+  /* ─── ANIMACIONES ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .screen.active .hero-badge,
+  .screen.active .hero-titulo,
+  .screen.active .hero-descripcion,
+  .screen.active .hero-ctas {
+    animation: fadeUp 0.5s ease forwards;
+  }
+  .screen.active .hero-titulo { animation-delay: 0.08s; }
+  .screen.active .hero-descripcion { animation-delay: 0.16s; }
+  .screen.active .hero-ctas { animation-delay: 0.22s; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ PANTALLA 1: LANDING ═══════════ -->
+<section id="screen-landing" class="screen active">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-grid-lines"></div>
+
+  <nav>
+    <div class="nav-logo">
+      <div class="logo-escudo">G</div>
+      <div class="logo-texto">
+        <div class="linea1">Gobierno Autónomo Municipal</div>
+        <div class="linea2">GAMC Cochabamba</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#">Inicio</a>
+      <a href="#">Catálogo</a>
+      <a href="#">Docentes</a>
+      <a href="#">Contacto</a>
+    </div>
+    <button class="btn-nav" onclick="irA('screen-catalogo')">Ver Cursos →</button>
+  </nav>
+
+  <div class="hero-content">
+    <div>
+      <div class="hero-badge">Formación Continua 2025</div>
+      <h1 class="hero-titulo">
+        Desarrolla tu <span class="acento">potencial</span><br>
+        al servicio de<br>Cochabamba
+      </h1>
+      <p class="hero-descripcion">
+        Plataforma oficial de capacitación del GAMC. Cursos certificados diseñados para fortalecer las competencias del servidor público municipal.
+      </p>
+      <div class="hero-ctas">
+        <button class="btn-primario" onclick="irA('screen-catalogo')">Explorar Cursos</button>
+        <button class="btn-secundario" onclick="irA('screen-catalogo')">Ver Catálogo Completo</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-num">48</div><div class="stat-label">Cursos Activos</div></div>
+        <div class="stat-item"><div class="stat-num">3.2K</div><div class="stat-label">Funcionarios Formados</div></div>
+        <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Gratuito</div></div>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-card-titulo">Cursos Destacados</div>
+
+      <div class="curso-preview-item" onclick="irA('screen-catalogo')">
+        <div class="curso-icon ci-1">📊</div>
+        <div class="curso-info">
+          <div class="titulo">Gestión Presupuestaria Municipal</div>
+          <div class="meta">40h · Finanzas · 238 inscritos</div>
+        </div>
+        <span class="curso-badge-nuevo">Nuevo</span>
+      </div>
+
+      <div class="curso-preview-item" onclick="irA('screen-catalogo')">
+        <div class="curso-icon ci-2">⚖️</div>
+        <div class="curso-info">
+          <div class="titulo">Marco Legal Autonómico</div>
+          <div class="meta">24h · Derecho · 315 inscritos</div>
+        </div>
+      </div>
+
+      <div class="curso-preview-item" onclick="irA('screen-catalogo')">
+        <div class="curso-icon ci-3">🌿</div>
+        <div class="curso-info">
+          <div class="titulo">Gestión Ambiental Urbana</div>
+          <div class="meta">32h · Medio Ambiente · 187 inscritos</div>
+        </div>
+        <span class="curso-badge-nuevo">Nuevo</span>
+      </div>
+
+      <div class="curso-preview-item" onclick="irA('screen-catalogo')">
+        <div class="curso-icon ci-4">💻</div>
+        <div class="curso-info">
+          <div class="titulo">Transformación Digital en el Estado</div>
+          <div class="meta">36h · Tecnología · 412 inscritos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="categorias-section">
+    <div class="section-eyebrow">Áreas de Formación</div>
+    <h2 class="section-titulo">Aprende en tu área de gestión</h2>
+    <div class="categorias-grid">
+      <div class="categoria-card" onclick="irA('screen-catalogo')">
+        <div class="cat-emoji">📋</div>
+        <div class="cat-nombre">Administración Pública</div>
+        <div class="cat-count">12 cursos disponibles</div>
+      </div>
+      <div class="categoria-card" onclick="irA('screen-catalogo')">
+        <div class="cat-emoji">💰</div>
+        <div class="cat-nombre">Finanzas y Presupuesto</div>
+        <div class="cat-count">9 cursos disponibles</div>
+      </div>
+      <div class="categoria-card" onclick="irA('screen-catalogo')">
+        <div class="cat-emoji">⚖️</div>
+        <div class="cat-nombre">Marco Legal</div>
+        <div class="cat-count">8 cursos disponibles</div>
+      </div>
+      <div class="categoria-card" onclick="irA('screen-catalogo')">
+        <div class="cat-emoji">💻</div>
+        <div class="cat-nombre">Tecnología e Innovación</div>
+        <div class="cat-count">7 cursos disponibles</div>
+      </div>
+      <div class="categoria-card" onclick="irA('screen-catalogo')">
+        <div class="cat-emoji">🌿</div>
+        <div class="cat-nombre">Medio Ambiente</div>
+        <div class="cat-count">5 cursos disponibles</div>
+      </div>
+      <div class="categoria-card" onclick="irA('screen-catalogo')">
+        <div class="cat-emoji">🤝</div>
+        <div class="cat-nombre">Liderazgo y Gestión</div>
+        <div class="cat-count">7 cursos disponibles</div>
+      </div>
+      <div class="categoria-card" onclick="irA('screen-catalogo')">
+        <div class="cat-emoji">📊</div>
+        <div class="cat-nombre">Planificación Estratégica</div>
+        <div class="cat-count">6 cursos disponibles</div>
+      </div>
+      <div class="categoria-card" onclick="irA('screen-catalogo')">
+        <div class="cat-emoji">🏙️</div>
+        <div class="cat-nombre">Urbanismo y Territorio</div>
+        <div class="cat-count">5 cursos disponibles</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════ PANTALLA 2: CATÁLOGO ═══════════ -->
+<section id="screen-catalogo" class="screen">
+  <div class="catalogo-header">
+    <div>
+      <div class="catalogo-titulo-bloque">
+        <div class="eyebrow">GAMC Formación</div>
+        <h2>Catálogo de Cursos</h2>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <div class="search-bar">
+        <span>🔍</span>
+        <input type="text" placeholder="Buscar cursos...">
+      </div>
+      <button class="btn-nav" onclick="irA('screen-landing')">← Inicio</button>
+    </div>
+  </div>
+
+  <div class="catalogo-body">
+    <aside class="filtros-sidebar">
+      <div class="filtros-titulo">Filtros</div>
+
+      <div class="filtro-grupo">
+        <div class="filtro-grupo-label">Área</div>
+        <label class="filtro-opcion"><input type="checkbox" checked> Administración Pública</label>
+        <label class="filtro-opcion"><input type="checkbox" checked> Finanzas</label>
+        <label class="filtro-opcion"><input type="checkbox"> Marco Legal</label>
+        <label class="filtro-opcion"><input type="checkbox"> Tecnología</label>
+        <label class="filtro-opcion"><input type="checkbox"> Medio Ambiente</label>
+        <label class="filtro-opcion"><input type="checkbox"> Liderazgo</label>
+      </div>
+
+      <div class="filtro-grupo">
+        <div class="filtro-grupo-label">Nivel</div>
+        <label class="filtro-opcion"><input type="checkbox" checked> Básico</label>
+        <label class="filtro-opcion"><input type="checkbox" checked> Intermedio</label>
+        <label class="filtro-opcion"><input type="checkbox"> Avanzado</label>
+      </div>
+
+      <div class="filtro-grupo">
+        <div class="filtro-grupo-label">Duración</div>
+        <label class="filtro-opcion"><input type="checkbox"> Menos de 20h</label>
+        <label class="filtro-opcion"><input type="checkbox" checked> 20h – 40h</label>
+        <label class="filtro-opcion"><input type="checkbox"> Más de 40h</label>
+      </div>
+    </aside>
+
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;">
+        <p style="font-size:14px;color:var(--gris-texto);">Mostrando <strong style="color:var(--texto-oscuro);">6 cursos</strong> disponibles</p>
+        <select style="font-size:13px;padding:7px 12px;border-radius:8px;border:1.5px solid #E2E8F0;color:var(--texto-oscuro);">
+          <option>Más recientes</option>
+          <option>Más inscritos</option>
+          <option>A–Z</option>
+        </select>
+      </div>
+
+      <div class="cursos-grid">
+
+        <!-- Curso 1 -->
+        <div class="curso-card" onclick="seleccionarCurso(0)">
+          <div class="curso-card-banner banner-1">
+            📊
+            <span class="curso-nivel-badge nivel-intermedio">Intermedio</span>
+          </div>
+          <div class="curso-card-body">
+            <div class="curso-cat-tag">Finanzas y Presupuesto</div>
+            <div class="curso-card-nombre">Gestión Presupuestaria Municipal</div>
+            <div class="curso-card-desc">Herramientas y metodologías para la planificación y ejecución presupuestaria en el ámbito municipal.</div>
+            <div class="curso-meta-row">
+              <span class="meta-item">⏱ 40 horas</span>
+              <span class="meta-item">📅 6 semanas</span>
+              <span class="meta-item">👥 238 inscritos</span>
+            </div>
+            <button class="btn-inscribirse">Inscribirme a este curso</button>
+          </div>
+        </div>
+
+        <!-- Curso 2 -->
+        <div class="curso-card" onclick="seleccionarCurso(1)">
+          <div class="curso-card-banner banner-2">
+            ⚖️
+            <span class="curso-nivel-badge nivel-basico">Básico</span>
+          </div>
+          <div class="curso-card-body">
+            <div class="curso-cat-tag">Marco Legal</div>
+            <div class="curso-card-nombre">Marco Legal Autonómico Boliviano</div>
+            <div class="curso-card-desc">Comprensión del sistema autonómico, competencias municipales y marco normativo vigente en Bolivia.</div>
+            <div class="curso-meta-row">
+              <span class="meta-item">⏱ 24 horas</span>
+              <span class="meta-item">📅 4 semanas</span>
+              <span class="meta-item">👥 315 inscritos</span>
+            </div>
+            <button class="btn-inscribirse">Inscribirme a este curso</button>
+          </div>
+        </div>
+
+        <!-- Curso 3 -->
+        <div class="curso-card" onclick="seleccionarCurso(2)">
+          <div class="curso-card-banner banner-3">
+            💻
+            <span class="curso-nivel-badge nivel-basico">Básico</span>
+          </div>
+          <div class="curso-card-body">
+            <div class="curso-cat-tag">Tecnología e Innovación</div>
+            <div class="curso-card-nombre">Transformación Digital en el Estado</div>
+            <div class="curso-card-desc">Digitalización de procesos, gobierno electrónico y herramientas para la modernización de la gestión pública.</div>
+            <div class="curso-meta-row">
+              <span class="meta-item">⏱ 36 horas</span>
+              <span class="meta-item">📅 5 semanas</span>
+              <span class="meta-item">👥 412 inscritos</span>
+            </div>
+            <button class="btn-inscribirse">Inscribirme a este curso</button>
+          </div>
+        </div>
+
+        <!-- Curso 4 -->
+        <div class="curso-card" onclick="seleccionarCurso(3)">
+          <div class="curso-card-banner banner-4">
+            🌿
+            <span class="curso-nivel-badge nivel-intermedio">Intermedio</span>
+          </div>
+          <div class="curso-card-body">
+            <div class="curso-cat-tag">Medio Ambiente</div>
+            <div class="curso-card-nombre">Gestión Ambiental Urbana</div>
+            <div class="curso-card-desc">Políticas públicas ambientales, gestión de residuos sólidos y estrategias de desarrollo sostenible municipal.</div>
+            <div class="curso-meta-row">
+              <span class="meta-item">⏱ 32 horas</span>
+              <span class="meta-item">📅 5 semanas</span>
+              <span class="meta-item">👥 187 inscritos</span>
+            </div>
+            <button class="btn-inscribirse">Inscribirme a este curso</button>
+          </div>
+        </div>
+
+        <!-- Curso 5 -->
+        <div class="curso-card" onclick="seleccionarCurso(4)">
+          <div class="curso-card-banner banner-5">
+            🤝
+            <span class="curso-nivel-badge nivel-avanzado">Avanzado</span>
+          </div>
+          <div class="curso-card-body">
+            <div class="curso-cat-tag">Liderazgo y Gestión</div>
+            <div class="curso-card-nombre">Liderazgo en la Gestión Pública</div>
+            <div class="curso-card-desc">Habilidades directivas, toma de decisiones y gestión de equipos en instituciones del Estado.</div>
+            <div class="curso-meta-row">
+              <span class="meta-item">⏱ 48 horas</span>
+              <span class="meta-item">📅 8 semanas</span>
+              <span class="meta-item">👥 290 inscritos</span>
+            </div>
+            <button class="btn-inscribirse">Inscribirme a este curso</button>
+          </div>
+        </div>
+
+        <!-- Curso 6 -->
+        <div class="curso-card" onclick="seleccionarCurso(5)">
+          <div class="curso-card-banner banner-6">
+            🏙️
+            <span class="curso-nivel-badge nivel-intermedio">Intermedio</span>
+          </div>
+          <div class="curso-card-body">
+            <div class="curso-cat-tag">Urbanismo y Territorio</div>
+            <div class="curso-card-nombre">Planificación Urbana y Territorial</div>
+            <div class="curso-card-desc">Instrumentos de ordenamiento territorial, normativa urbana y gestión del uso del suelo municipal.</div>
+            <div class="curso-meta-row">
+              <span class="meta-item">⏱ 28 horas</span>
+              <span class="meta-item">📅 4 semanas</span>
+              <span class="meta-item">👥 156 inscritos</span>
+            </div>
+            <button class="btn-inscribirse">Inscribirme a este curso</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════ PANTALLA 3: INSCRIPCIÓN ═══════════ -->
+<section id="screen-inscripcion" class="screen">
+  <div class="inscripcion-header">
+    <button class="btn-back" onclick="irA('screen-catalogo')">← Volver al Catálogo</button>
+    <div>
+      <div style="font-size:11px;color:var(--dorado);letter-spacing:0.1em;text-transform:uppercase;">GAMC Formación</div>
+      <div style="font-size:15px;font-weight:600;color:var(--blanco);">Formulario de Inscripción</div>
+    </div>
+  </div>
+
+  <div class="inscripcion-body">
+    <div class="form-card">
+      <h2 class="form-titulo">Datos del Participante</h2>
+      <p class="form-subtitulo">Completa tu información para confirmar la inscripción al curso.</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombres *</label>
+          <input type="text" id="inp-nombres" placeholder="Ej: María Elena">
+        </div>
+        <div class="form-group">
+          <label>Apellidos *</label>
+          <input type="text" id="inp-apellidos" placeholder="Ej: Vargas Flores">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Cédula de Identidad *</label>
+        <input type="text" id="inp-ci" placeholder="Ej: 12345678 CB">
+      </div>
+
+      <div class="form-group">
+        <label>Correo Electrónico Institucional *</label>
+        <input type="email" id="inp-email" placeholder="nombre@cochabamba.gob.bo">
+      </div>
+
+      <div class="form-group">
+        <label>Teléfono / Celular *</label>
+        <input type="tel" id="inp-tel" placeholder="Ej: 76543210">
+      </div>
+
+      <hr class="form-divider">
+
+      <div class="form-group">
+        <label>Unidad / Dirección Municipal *</label>
+        <select id="inp-unidad">
+          <option value="">Seleccionar unidad...</option>
+          <option>Dirección de Planificación</option>
+          <option>Secretaría de Hacienda</option>
+          <option>Secretaría Jurídica</option>
+          <option>Dirección de Medio Ambiente</option>
+          <option>Dirección de Obras Públicas</option>
+          <option>Dirección de Desarrollo Humano</option>
+          <option>Secretaría de Administración</option>
+          <option>Otra Unidad</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Cargo que desempeña *</label>
+          <input type="text" id="inp-cargo" placeholder="Ej: Técnico Administrativo">
+        </div>
+        <div class="form-group">
+          <label>Años de servicio</label>
+          <select id="inp-anos">
+            <option value="">Seleccionar...</option>
+            <option>Menos de 1 año</option>
+            <option>1 – 3 años</option>
+            <option>3 – 5 años</option>
+            <option>5 – 10 años</option>
+            <option>Más de 10 años</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn-submit" onclick="procesarInscripcion()">
+        ✓ Confirmar Inscripción al Curso
+      </button>
+    </div>
+
+    <!-- RESUMEN -->
+    <div class="resumen-card" id="resumen-card">
+      <div class="resumen-banner banner-1">📊</div>
+      <div class="resumen-titulo" id="res-titulo">Gestión Presupuestaria Municipal</div>
+      <div class="resumen-desc" id="res-desc">Herramientas para la planificación y ejecución presupuestaria en el ámbito municipal.</div>
+
+      <div class="resumen-fila">
+        <span class="key">Área</span>
+        <span class="val" id="res-area">Finanzas y Presupuesto</span>
+      </div>
+      <div class="resumen-fila">
+        <span class="key">Nivel</span>
+        <span class="val" id="res-nivel">Intermedio</span>
+      </div>
+      <div class="resumen-fila">
+        <span class="key">Duración</span>
+        <span class="val" id="res-dur">40 horas</span>
+      </div>
+      <div class="resumen-fila">
+        <span class="key">Semanas</span>
+        <span class="val" id="res-sem">6 semanas</span>
+      </div>
+      <div class="resumen-fila">
+        <span class="key">Modalidad</span>
+        <span class="val">Virtual / Asíncrono</span>
+      </div>
+      <div class="resumen-fila">
+        <span class="key">Certificación</span>
+        <span class="val">Sí, al completar</span>
+      </div>
+
+      <div class="resumen-gratis">🎓 Curso 100% Gratuito para servidores del GAMC</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════ PANTALLA 4: ÉXITO ═══════════ -->
+<section id="screen-exito" class="screen">
+  <div class="exito-card">
+    <div class="exito-icono">🎉</div>
+    <h2 class="exito-titulo">¡Inscripción Confirmada!</h2>
+    <p class="exito-desc">Tu inscripción ha sido registrada exitosamente. Recibirás un correo de confirmación con los detalles de acceso.</p>
+    <div class="exito-nombre-curso" id="exito-curso-nombre">Gestión Presupuestaria Municipal</div>
+    <button class="btn-ir-aula" onclick="irA('screen-aula')">Ir a mi Aula Virtual →</button>
+  </div>
+</section>
+
+
+<!-- ═══════════ PANTALLA 5: AULA VIRTUAL ═══════════ -->
+<section id="screen-aula" class="screen">
+  <div class="aula-nav">
+    <div class="aula-logo">
+      <div class="dot"></div>
+      <span>GAMC · Aula Virtual</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <button class="btn-back" onclick="irA('screen-catalogo')">← Mis Cursos</button>
+      <div class="aula-user">
+        <div class="user-avatar" id="avatar-iniciales">MV</div>
+        <span class="user-nombre" id="user-nombre-nav">María Vargas</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="aula-contenido">
+    <!-- SIDEBAR -->
+    <aside class="aula-sidebar">
+      <div class="sidebar-curso-info">
+        <div class="sidebar-cat" id="sidebar-cat">Finanzas y Presupuesto</div>
+        <div class="sidebar-nombre" id="sidebar-nombre">Gestión Presupuestaria Municipal</div>
+        <div class="progreso-barra-wrap">
+          <div class="progreso-label">
+            <span>Progreso</span>
+            <span id="pct-label">35%</span>
+          </div>
+          <div class="progreso-barra-bg">
+            <div class="progreso-barra-fill" id="barra-progreso" style="width:35%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modulo-titulo">Módulo 1 — Fundamentos</div>
+      <div class="leccion-item completada" onclick="cambiarLeccion(this, 0)">
+        <span class="leccion-icono">✅</span>
+        <span class="leccion-nombre">Introducción al Presupuesto Público</span>
+        <span class="leccion-dur">18 min</span>
+      </div>
+      <div class="leccion-item completada" onclick="cambiarLeccion(this, 1)">
+        <span class="leccion-icono">✅</span>
+        <span class="leccion-nombre">Marco Normativo Presupuestario</span>
+        <span class="leccion-dur">22 min</span>
+      </div>
+      <div class="leccion-item activa" onclick="cambiarLeccion(this, 2)">
+        <span class="leccion-icono">▶️</span>
+        <span class="leccion-nombre">Clasificadores Presupuestarios</span>
+        <span class="leccion-dur">30 min</span>
+      </div>
+
+      <div class="modulo-titulo">Módulo 2 — Planificación</div>
+      <div class="leccion-item" onclick="cambiarLeccion(this, 3)">
+        <span class="leccion-icono">🔒</span>
+        <span class="leccion-nombre">Elaboración del POA</span>
+        <span class="leccion-dur">35 min</span>
+      </div>
+      <div class="leccion-item" onclick="cambiarLeccion(this, 4)">
+        <span class="leccion-icono">🔒</span>
+        <span class="leccion-nombre">Vinculación POA–Presupuesto</span>
+        <span class="leccion-dur">28 min</span>
+      </div>
+
+      <div class="modulo-titulo">Módulo 3 — Ejecución</div>
+      <div class="leccion-item" onclick="cambiarLeccion(this, 5)">
+        <span class="leccion-icono">🔒</span>
+        <span class="leccion-nombre">Modificaciones Presupuestarias</span>
+        <span class="leccion-dur">25 min</span>
+      </div>
+      <div class="leccion-item" onclick="cambiarLeccion(this, 6)">
+        <span class="leccion-icono">🔒</span>
+        <span class="leccion-nombre">Evaluación y Cierre</span>
+        <span class="leccion-dur">20 min</span>
+      </div>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="aula-main">
+      <div class="video-player">
+        <div class="video-placeholder">
+          <button class="video-play-btn">▶</button>
+          <p id="leccion-video-titulo">Clasificadores Presupuestarios</p>
+        </div>
+        <div class="video-gradient"></div>
+        <div class="video-controls">
+          <button class="v-btn">⏮</button>
+          <button class="v-btn">▶</button>
+          <button class="v-btn">⏭</button>
+          <div class="v-progress">
+            <div class="v-progress-fill"></div>
+          </div>
+          <span class="v-time">10:28 / 29:55</span>
+          <button class="v-btn">🔊</button>
+          <button class="v-btn">⛶</button>
+        </div>
+      </div>
+
+      <div class="leccion-header">
+        <h2 id="leccion-titulo-main">Clasificadores Presupuestarios</h2>
+        <p class="meta" id="leccion-meta">Módulo 1 · Lección 3 de 7 · 30 minutos</p>
+      </div>
+
+      <div class="leccion-tabs">
+        <button class="tab-btn activo" onclick="cambiarTab(this, 'tab-contenido')">Contenido</button>
+        <button class="tab-btn" onclick="cambiarTab(this, 'tab-recursos')">Recursos</button>
+        <button class="tab-btn" onclick="cambiarTab(this, 'tab-notas')">Mis Notas</button>
+      </div>
+
+      <div id="tab-contenido" class="contenido-tab visible">
+        <div class="descripcion-leccion">
+          <p><strong>En esta lección</strong> aprenderás a identificar y utilizar correctamente los clasificadores presupuestarios establecidos por el Ministerio de Economía y Finanzas Públicas del Estado Plurinacional de Bolivia.</p>
+          <br>
+          <p>Los clasificadores presupuestarios constituyen el <strong>lenguaje técnico común</strong> que permite la sistematización, análisis y comparación de la información presupuestaria. Comprenden las clasificaciones por objeto del gasto, fuente de financiamiento, organismo financiador y tipo de transacción.</p>
+          <br>
+          <p>Al finalizar esta lección podrás: codificar correctamente ítems presupuestarios, distinguir fuentes de financiamiento propias y externas, y aplicar los clasificadores en la elaboración del PEI y POA de tu unidad.</p>
+        </div>
+        <button class="btn-completar" onclick="marcarCompletada()">✓ Marcar como completada</button>
+      </div>
+
+      <div id="tab-recursos" class="contenido-tab">
+        <div class="recursos-lista">
+          <a class="recurso-item" href="#">
+            <span class="recurso-icono">📄</span>
+            <div>
+              <div class="recurso-nombre">Manual de Clasificadores Presupuestarios 2025</div>
+              <div class="recurso-tipo">PDF · 2.4 MB · MEFP Bolivia</div>
+            </div>
+          </a>
+          <a class="recurso-item" href="#">
+            <span class="recurso-icono">📊</span>
+            <div>
+              <div class="recurso-nombre">Plantilla de Codificación Presupuestaria</div>
+              <div class="recurso-tipo">Excel · 380 KB · Uso práctico</div>
+            </div>
+          </a>
+          <a class="recurso-item" href="#">
+            <span class="recurso-icono">📋</span>
+            <div>
+              <div class="recurso-nombre">Ejercicios de Práctica — Módulo 1</div>
+              <div class="recurso-tipo">PDF · 1.1 MB · 15 ejercicios</div>
+            </div>
+          </a>
+          <a class="recurso-item" href="#">
+            <span class="recurso-icono">🔗</span>
+            <div>
+              <div class="recurso-nombre">Sistema de Gestión Pública (SIGEP)</div>
+              <div class="recurso-tipo">Enlace externo · Ministerio de Economía</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div id="tab-notas" class="contenido-tab">
+        <textarea style="width:100%;min-height:180px;border:1.5px solid #30405A;border-radius:10px;padding:14px;font-size:14px;font-family:'Inter',sans-serif;resize:vertical;background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.85);outline:none;line-height:1.6;" placeholder="Escribe tus apuntes sobre esta lección..."></textarea>
+        <button style="margin-top:10px;background:var(--azul-acento);color:var(--blanco);border:none;padding:10px 22px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;">Guardar notas</button>
+      </div>
+    </main>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════ -->
+<script>
+const cursos = [
+  { nombre: 'Gestión Presupuestaria Municipal', area: 'Finanzas y Presupuesto', nivel: 'Intermedio', dur: '40 horas', sem: '6 semanas', emoji: '📊', banner: 'banner-1', desc: 'Herramientas para la planificación y ejecución presupuestaria en el ámbito municipal.' },
+  { nombre: 'Marco Legal Autonómico Boliviano', area: 'Marco Legal', nivel: 'Básico', dur: '24 horas', sem: '4 semanas', emoji: '⚖️', banner: 'banner-2', desc: 'Comprensión del sistema autonómico y competencias municipales.' },
+  { nombre: 'Transformación Digital en el Estado', area: 'Tecnología e Innovación', nivel: 'Básico', dur: '36 horas', sem: '5 semanas', emoji: '💻', banner: 'banner-3', desc: 'Digitalización de procesos y gobierno electrónico.' },
+  { nombre: 'Gestión Ambiental Urbana', area: 'Medio Ambiente', nivel: 'Intermedio', dur: '32 horas', sem: '5 semanas', emoji: '🌿', banner: 'banner-4', desc: 'Políticas públicas ambientales y estrategias de desarrollo sostenible.' },
+  { nombre: 'Liderazgo en la Gestión Pública', area: 'Liderazgo y Gestión', nivel: 'Avanzado', dur: '48 horas', sem: '8 semanas', emoji: '🤝', banner: 'banner-5', desc: 'Habilidades directivas y gestión de equipos en el Estado.' },
+  { nombre: 'Planificación Urbana y Territorial', area: 'Urbanismo y Territorio', nivel: 'Intermedio', dur: '28 horas', sem: '4 semanas', emoji: '🏙️', banner: 'banner-6', desc: 'Instrumentos de ordenamiento territorial y normativa urbana.' }
+];
+
+let cursoActual = 0;
+
+function irA(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function seleccionarCurso(idx) {
+  cursoActual = idx;
+  const c = cursos[idx];
+  document.getElementById('res-titulo').textContent = c.nombre;
+  document.getElementById('res-desc').textContent = c.desc;
+  document.getElementById('res-area').textContent = c.area;
+  document.getElementById('res-nivel').textContent = c.nivel;
+  document.getElementById('res-dur').textContent = c.dur;
+  document.getElementById('res-sem').textContent = c.sem;
+  const banner = document.querySelector('#resumen-card .resumen-banner');
+  banner.className = 'resumen-banner ' + c.banner;
+  banner.textContent = c.emoji;
+  irA('screen-inscripcion');
+}
+
+function procesarInscripcion() {
+  const campos = ['inp-nombres','inp-apellidos','inp-ci','inp-email','inp-unidad','inp-cargo'];
+  let valido = true;
+  campos.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el.value.trim()) {
+      el.style.borderColor = '#C0392B';
+      valido = false;
+    } else {
+      el.style.borderColor = '#E2E8F0';
+    }
+  });
+  if (!valido) { alert('Por favor completa todos los campos obligatorios marcados con *'); return; }
+
+  const nombres = document.getElementById('inp-nombres').value.trim();
+  const apellidos = document.getElementById('inp-apellidos').value.trim();
+  const nombreCompleto = nombres + ' ' + apellidos;
+  const iniciales = (nombres[0] || 'U') + (apellidos[0] || 'S');
+
+  document.getElementById('exito-curso-nombre').textContent = cursos[cursoActual].nombre;
+  document.getElementById('avatar-iniciales').textContent = iniciales.toUpperCase();
+  document.getElementById('user-nombre-nav').textContent = nombreCompleto;
+
+  const c = cursos[cursoActual];
+  document.getElementById('sidebar-cat').textContent = c.area;
+  document.getElementById('sidebar-nombre').textContent = c.nombre;
+
+  irA('screen-exito');
+}
+
+function cambiarTab(btn, tabId) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('activo'));
+  document.querySelectorAll('.contenido-tab').forEach(t => t.classList.remove('visible'));
+  btn.classList.add('activo');
+  document.getElementById(tabId).classList.add('visible');
+}
+
+const leccionesDatos = [
+  { titulo: 'Introducción al Presupuesto Público', meta: 'Módulo 1 · Lección 1 de 7 · 18 minutos' },
+  { titulo: 'Marco Normativo Presupuestario', meta: 'Módulo 1 · Lección 2 de 7 · 22 minutos' },
+  { titulo: 'Clasificadores Presupuestarios', meta: 'Módulo 1 · Lección 3 de 7 · 30 minutos' },
+  { titulo: 'Elaboración del POA', meta: 'Módulo 2 · Lección 4 de 7 · 35 minutos' },
+  { titulo: 'Vinculación POA–Presupuesto', meta: 'Módulo 2 · Lección 5 de 7 · 28 minutos' },
+  { titulo: 'Modificaciones Presupuestarias', meta: 'Módulo 3 · Lección 6 de 7 · 25 minutos' },
+  { titulo: 'Evaluación y Cierre', meta: 'Módulo 3 · Lección 7 de 7 · 20 minutos' }
+];
+
+function cambiarLeccion(el, idx) {
+  document.querySelectorAll('.leccion-item').forEach(i => i.classList.remove('activa'));
+  el.classList.add('activa');
+  const d = leccionesDatos[idx];
+  document.getElementById('leccion-titulo-main').textContent = d.titulo;
+  document.getElementById('leccion-video-titulo').textContent = d.titulo;
+  document.getElementById('leccion-meta').textContent = d.meta;
+}
+
+let progreso = 35;
+function marcarCompletada() {
+  const activa = document.querySelector('.leccion-item.activa');
+  if (activa && !activa.classList.contains('completada')) {
+    activa.classList.add('completada');
+    activa.querySelector('.leccion-icono').textContent = '✅';
+    progreso = Math.min(100, progreso + 15);
+    document.getElementById('barra-progreso').style.width = progreso + '%';
+    document.getElementById('pct-label').textContent = progreso + '%';
+    alert('¡Lección completada! Tu progreso ha sido guardado.');
+  } else {
+    alert('Esta lección ya fue marcada como completada.');
+  }
+}
+</script>
+</body>
+</html>
